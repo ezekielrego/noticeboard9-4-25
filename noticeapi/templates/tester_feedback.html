@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tester Feedback - Noticeboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .feedback-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      padding: 40px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feedback-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    .form-group .help-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rating-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .rating-option {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    .rating-option:hover {
+      border-color: #667eea;
+      background: white;
+    }
+
+    .rating-option.selected {
+      border-color: #667eea;
+      background: #667eea;
+      color: white;
+    }
+
+    .rating-option input[type="radio"] {
+      display: none;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 1.2rem;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .submit-btn.loading .loading-spinner {
+      display: inline-block;
+    }
+
+    .submit-btn.loading {
+      pointer-events: none;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .toast {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 300px;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      border-left: 4px solid #10b981;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.error {
+      border-left-color: #ef4444;
+    }
+
+    .toast-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 14px;
+    }
+
+    .toast.success .toast-icon {
+      background: #10b981;
+    }
+
+    .toast.error .toast-icon {
+      background: #ef4444;
+    }
+
+    .toast-content {
+      flex: 1;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .toast-message {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #9ca3af;
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast-close:hover {
+      color: #374151;
+    }
+
+    /* Alert Messages */
+    .alert {
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .alert-success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .alert-icon {
+      font-size: 20px;
+    }
+
+    /* Form Validation */
+    .form-input.error, .form-select.error, .form-textarea.error {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+
+      .feedback-card {
+        padding: 25px;
+        border-radius: 16px;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .toast-container {
+        left: 15px;
+        right: 15px;
+        top: 15px;
+      }
+
+      .toast {
+        min-width: auto;
+        transform: translateY(-100px);
+      }
+
+      .toast.show {
+        transform: translateY(0);
+      }
+    }
+
+    /* Animation for form submission */
+    .form-submitting {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .form-submitting .form-input,
+    .form-submitting .form-select,
+    .form-submitting .form-textarea {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📱 Tester Feedback</h1>
+      <p>Help us improve Noticeboard by sharing your experience as a Google Play Store tester. All fields are optional - share as much or as little as you'd like!</p>
+    </div>
+
+    <div class="feedback-card">
+      <!-- Alert Messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">
+            <span class="alert-icon">
+              {% if message.tags == 'success' %}✅{% else %}❌{% endif %}
+            </span>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form id="feedbackForm" method="post">
+        {% csrf_token %}
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="{{ form.tester_name.id_for_label }}">{{ form.tester_name.label }}</label>
+            {{ form.tester_name }}
+            {% if form.tester_name.errors %}
+              <div class="error-message">{{ form.tester_name.errors.0 }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="form-group">
+            <label for="{{ form.tester_email.id_for_label }}">{{ form.tester_email.label }}</label>
+            {{ form.tester_email }}
+            {% if form.tester_email.errors %}
+              <div class="error-message">{{ form.tester_email.errors.0 }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="{{ form.device_info.id_for_label }}">{{ form.device_info.label }}</label>
+            {{ form.device_info }}
+            {% if form.device_info.help_text %}
+              <div class="help-text">{{ form.device_info.help_text }}</div>
+            {% endif %}
+            {% if form.device_info.errors %}
+              <div class="error-message">{{ form.device_info.errors.0 }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="form-group">
+            <label for="{{ form.app_version.id_for_label }}">{{ form.app_version.label }}</label>
+            {{ form.app_version }}
+            {% if form.app_version.help_text %}
+              <div class="help-text">{{ form.app_version.help_text }}</div>
+            {% endif %}
+            {% if form.app_version.errors %}
+              <div class="error-message">{{ form.app_version.errors.0 }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.feedback_type.id_for_label }}">{{ form.feedback_type.label }}</label>
+          {{ form.feedback_type }}
+          {% if form.feedback_type.errors %}
+            <div class="error-message">{{ form.feedback_type.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label>{{ form.rating.label }}</label>
+          {% if form.rating.help_text %}
+            <div class="help-text">{{ form.rating.help_text }}</div>
+          {% endif %}
+          <div class="rating-group">
+            {% for choice in form.rating.field.choices %}
+              <label class="rating-option" for="rating_{{ choice.0 }}">
+                <input type="radio" name="rating" value="{{ choice.0 }}" id="rating_{{ choice.0 }}">
+                <span class="stars" data-rating="{{ choice.0 }}"></span>
+                <span>{{ choice.0 }}</span>
+              </label>
+            {% endfor %}
+          </div>
+          {% if form.rating.errors %}
+            <div class="error-message">{{ form.rating.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+          {{ form.subject }}
+          {% if form.subject.errors %}
+            <div class="error-message">{{ form.subject.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+          {{ form.description }}
+          {% if form.description.errors %}
+            <div class="error-message">{{ form.description.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-group" id="stepsGroup" style="display: none;">
+          <label for="{{ form.steps_to_reproduce.id_for_label }}">{{ form.steps_to_reproduce.label }}</label>
+          {{ form.steps_to_reproduce }}
+          {% if form.steps_to_reproduce.help_text %}
+            <div class="help-text">{{ form.steps_to_reproduce.help_text }}</div>
+          {% endif %}
+          {% if form.steps_to_reproduce.errors %}
+            <div class="error-message">{{ form.steps_to_reproduce.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span class="loading-spinner"></span>
+          <span class="btn-text">Submit Feedback</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="feedback-card">
+      <h3 style="margin-bottom: 15px; color: #374151;">💡 What happens next?</h3>
+      <ul style="color: #6b7280; line-height: 1.8;">
+        <li>Your feedback is automatically sent to our development team</li>
+        <li>We review all submissions within 24-48 hours</li>
+        <li>For bug reports, we'll investigate and provide updates</li>
+        <li>Feature requests are considered for future releases</li>
+        <li>We may reach out for additional details if needed</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // Form handling with AJAX
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('feedbackForm');
+      const submitBtn = form.querySelector('.submit-btn');
+      const btnText = submitBtn.querySelector('.btn-text');
+      const loadingSpinner = submitBtn.querySelector('.loading-spinner');
+      const toastContainer = document.getElementById('toastContainer');
+      const stepsGroup = document.getElementById('stepsGroup');
+      const feedbackTypeSelect = document.getElementById('id_feedback_type');
+
+      // Show/hide steps to reproduce based on feedback type
+      function toggleStepsField() {
+        if (feedbackTypeSelect.value === 'bug_report') {
+          stepsGroup.style.display = 'block';
+        } else {
+          stepsGroup.style.display = 'none';
+        }
+      }
+
+      feedbackTypeSelect.addEventListener('change', toggleStepsField);
+      toggleStepsField(); // Initial check
+
+      // Rating selection
+      const ratingOptions = document.querySelectorAll('.rating-option');
+      ratingOptions.forEach(option => {
+        // Populate stars based on rating value
+        const starsSpan = option.querySelector('.stars');
+        const rating = parseInt(starsSpan.getAttribute('data-rating'));
+        starsSpan.textContent = '★'.repeat(rating);
+        
+        option.addEventListener('click', function() {
+          ratingOptions.forEach(opt => opt.classList.remove('selected'));
+          this.classList.add('selected');
+        });
+      });
+
+      // Form submission
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        form.classList.add('form-submitting');
+        btnText.textContent = 'Submitting...';
+
+        // Prepare form data
+        const formData = new FormData(form);
+        
+        // Add CSRF token
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        formData.append('csrfmiddlewaretoken', csrfToken);
+
+        // Submit via AJAX
+        fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-CSRFToken': csrfToken,
+            'Content-Type': 'application/json'
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            showToast('success', 'Success!', data.message);
+            form.reset();
+            ratingOptions.forEach(opt => opt.classList.remove('selected'));
+            toggleStepsField();
+          } else {
+            showToast('error', 'Error', data.message);
+            if (data.errors) {
+              displayFormErrors(data.errors);
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showToast('error', 'Error', 'An unexpected error occurred. Please try again.');
+        })
+        .finally(() => {
+          // Reset loading state
+          submitBtn.classList.remove('loading');
+          form.classList.remove('form-submitting');
+          btnText.textContent = 'Submit Feedback';
+        });
+      });
+
+      // Display form errors
+      function displayFormErrors(errors) {
+        // Clear previous errors
+        document.querySelectorAll('.error-message').forEach(el => el.remove());
+        document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(el => {
+          el.classList.remove('error');
+        });
+
+        // Display new errors
+        Object.keys(errors).forEach(field => {
+          const fieldElement = document.getElementById(`id_${field}`);
+          if (fieldElement) {
+            fieldElement.classList.add('error');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = errors[field][0];
+            fieldElement.parentNode.appendChild(errorDiv);
+          }
+        });
+      }
+
+      // Toast notification system
+      function showToast(type, title, message) {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        
+        const icon = type === 'success' ? '✓' : '✕';
+        
+        toast.innerHTML = `
+          <div class="toast-icon">${icon}</div>
+          <div class="toast-content">
+            <div class="toast-title">${title}</div>
+            <div class="toast-message">${message}</div>
+          </div>
+          <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+        `;
+        
+        toastContainer.appendChild(toast);
+        
+        // Show toast
+        setTimeout(() => toast.classList.add('show'), 100);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+        }, 5000);
+      }
+
+      // Input validation (optional fields - no validation needed)
+      const inputs = document.querySelectorAll('.form-input, .form-textarea');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          // Since all fields are optional, we don't need validation
+          this.classList.remove('error');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

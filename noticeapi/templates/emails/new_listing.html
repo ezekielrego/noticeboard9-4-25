@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New Business Listing</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #00c6a7; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; background: #f9f9f9; }
+        .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #00c6a7; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Business Listing</h1>
+        </div>
+        <div class="content">
+            <h2>Hello {{ user.first_name|default:user.username }},</h2>
+            <p>A new business has been listed that matches your interests!</p>
+            
+            <div style="background: white; padding: 20px; margin: 20px 0; border-radius: 5px;">
+                <h3>{{ business.name }}</h3>
+                <p><strong>Category:</strong> {{ category.name|default:"General" }}</p>
+                <p><strong>Description:</strong> {{ business.description }}</p>
+                {% if business.phone %}
+                <p><strong>Phone:</strong> {{ business.phone }}</p>
+                {% endif %}
+                {% if business.email %}
+                <p><strong>Email:</strong> {{ business.email }}</p>
+                {% endif %}
+            </div>
+            
+            <p style="text-align: center;">
+                <a href="{{ request.scheme }}://{{ request.get_host }}/businesses/{{ business.slug }}" class="btn">View Business</a>
+            </p>
+        </div>
+        <div class="footer">
+            <p>You received this email because you're subscribed to updates from Noticeboard.</p>
+            <p>To unsubscribe, please update your notification preferences in your account settings.</p>
+        </div>
+    </div>
+</body>
+</html> 

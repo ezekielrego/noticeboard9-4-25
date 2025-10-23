@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Product Created</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #00c6a7; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; background: #f9f9f9; }
+        .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #00c6a7; color: white; text-decoration: none; border-radius: 5px; }
+        .product-box { background: white; padding: 20px; margin: 20px 0; border-radius: 5px; border-left: 4px solid #00c6a7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Product Created Successfully</h1>
+        </div>
+        <div class="content">
+            <h2>Hello {{ user.first_name|default:user.username }},</h2>
+            <p>Your product has been successfully created and is now live on Noticeboard!</p>
+            
+            <div class="product-box">
+                <h3>{{ product.name }}</h3>
+                <p><strong>Business:</strong> {{ product.business.name }}</p>
+                <p><strong>Price:</strong> ${{ product.price }}</p>
+                <p><strong>Quantity:</strong> {{ product.quantity }} {{ product.unit }}</p>
+                {% if product.description %}
+                <p><strong>Description:</strong> {{ product.description }}</p>
+                {% endif %}
+                {% if product.location %}
+                <p><strong>Location:</strong> {{ product.location }}</p>
+                {% endif %}
+            </div>
+            
+            <p style="text-align: center;">
+                <a href="{{ request.scheme }}://{{ request.get_host }}/products/{{ product.id }}" class="btn">View Product</a>
+            </p>
+        </div>
+        <div class="footer">
+            <p>You received this email because you have business notifications enabled.</p>
+            <p>To manage your notification preferences, please visit your account settings.</p>
+        </div>
+    </div>
+</body>
+</html> 

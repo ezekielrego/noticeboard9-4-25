@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Verification - Noticeboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00c6a7;
+            --primary-dark: #008b74;
+            --secondary: #3a86ff;
+            --danger: #ff4d6d;
+            --warning: #ff9e00;
+            --success: #28a745;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gray-dark: #343a40;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .verification-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .verification-header {
+            margin-bottom: 30px;
+        }
+
+        .verification-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .verification-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .status-indicator {
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 2px solid;
+        }
+
+        .status-valid {
+            background: rgba(40, 167, 69, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .status-invalid {
+            background: rgba(255, 77, 109, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .status-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .status-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .ticket-details {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .qr-code-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius);
+        }
+
+        .qr-code {
+            max-width: 200px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .verification-actions {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            text-decoration: none;
+            gap: 8px;
+            margin: 0 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 198, 167, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .error-message {
+            background: rgba(255, 77, 109, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        .success-message {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .verification-container {
+                padding: 20px;
+            }
+            
+            .verification-title {
+                font-size: 1.5rem;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="verification-container">
+        {% if error %}
+            <div class="error-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        {% if ticket %}
+            <div class="verification-header">
+                <h1 class="verification-title">Ticket Verification</h1>
+                <p class="verification-subtitle">Verify ticket authenticity and details</p>
+            </div>
+
+            <div class="status-indicator {% if is_valid %}status-valid{% else %}status-invalid{% endif %}">
+                <div class="status-icon">
+                    {% if is_valid %}
+                        <i class="fas fa-check-circle"></i>
+                    {% else %}
+                        <i class="fas fa-times-circle"></i>
+                    {% endif %}
+                </div>
+                <div class="status-text">
+                    {% if is_valid %}
+                        Ticket Valid
+                    {% else %}
+                        Ticket Invalid
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="ticket-details">
+                <div class="detail-row">
+                    <span class="detail-label">Ticket ID:</span>
+                    <span class="detail-value">{{ ticket.ticket_id }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Product:</span>
+                    <span class="detail-value">{{ ticket.product_name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Business:</span>
+                    <span class="detail-value">{{ ticket.business_name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Amount Paid:</span>
+                    <span class="detail-value">${{ ticket.amount_paid }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Purchase Date:</span>
+                    <span class="detail-value">{{ ticket.purchase_date|date:"M d, Y H:i" }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value">{{ ticket.get_status_display }}</span>
+                </div>
+                {% if ticket.used_at %}
+                <div class="detail-row">
+                    <span class="detail-label">Used At:</span>
+                    <span class="detail-value">{{ ticket.used_at|date:"M d, Y H:i" }}</span>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if ticket.qr_code %}
+            <div class="qr-code-container">
+                <h3>Ticket QR Code</h3>
+                <img src="{{ ticket.qr_code.url }}" alt="Ticket QR Code" class="qr-code">
+                <p style="margin-top: 15px; color: var(--gray); font-size: 0.9rem;">
+                    Scan this QR code to verify ticket authenticity
+                </p>
+            </div>
+            {% endif %}
+
+            <div class="verification-actions">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </a>
+                <a href="/user#tickets" class="btn btn-outline">
+                    <i class="fas fa-ticket-alt"></i>
+                    My Tickets
+                </a>
+            </div>
+        {% else %}
+            <div class="verification-header">
+                <h1 class="verification-title">Ticket Not Found</h1>
+                <p class="verification-subtitle">The requested ticket could not be located</p>
+            </div>
+
+            <div class="verification-actions">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </a>
+            </div>
+        {% endif %}
+
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <p style="color: var(--gray); font-size: 0.9rem;">
+                Verification performed on {{ verification_date|date:"M d, Y H:i" }}
+            </p>
+        </div>
+    </div>
+</body>
+</html> 

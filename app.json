@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "owner": "realego",
+    "name": "Noticeboard Zimbabwe",
+    "slug": "new_noticeboard",
+    "version": "1.0.6",
+    "orientation": "portrait",
+    "icon": "./assets/screen_icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ezekielrego.newnoticeboard",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "We use your location to help you search for nearby listings and places."
+      }
+    },
+    "android": {
+      "package": "com.ezekielrego.newnoticeboard",
+      "versionCode": 5,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/screen_icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "navigationBar": {
+        "visible": "leanback",
+        "behavior": "inset-swipe",
+        "backgroundColor": "#000000"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "scheme": "noticeboard",
+    "deepLinkRouting": true,
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-dev-client"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "769746f6-968c-48ee-a0c7-5e33f07efebd"
+      }
+    }
+  }
+}

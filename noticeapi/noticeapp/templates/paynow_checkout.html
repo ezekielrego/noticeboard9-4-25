@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout</title>
+  <style>
+    body{font-family: -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0;background:#f7f7f8}
+    .page{max-width:640px;margin:0 auto;padding:18px}
+    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .row{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:8px;object-fit:cover}
+    .title{font-size:18px;font-weight:600}
+    .muted{color:#6b7280}
+    .options{margin-top:12px}
+    .mobile-option{display:flex;align-items:center;padding:8px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px}
+    .mobile-option input{margin-right:12px}
+    .input-group{margin-top:12px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input[type="tel"]{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px}
+    .summary{margin-top:12px;padding:12px;background:#f3f4f6;border-radius:8px}
+    .btn{display:inline-block;padding:12px 18px;background:#0ea5a4;color:#fff;border-radius:8px;text-decoration:none;border:0}
+    .note{font-size:13px;color:#374151;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="row">
+        <img src="{{ listing_featured|default:'' }}" class="logo" onerror="this.style.display='none'">
+        <div>
+          <div class="title">{{ listing_title }}</div>
+          <div class="muted">{{ listing_location }}</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="muted">Owner</div>
+        <div>{{ owner_name }} {{ owner_contact }}</div>
+      </div>
+
+      <div class="options">
+        <div class="muted">Select package</div>
+        <form id="checkoutForm" method="post" action="{% url 'noticeapp:checkout_submit' payment_id=payment_id %}">
+          {% csrf_token %}
+          {% for p in packages %}
+            <div class="mobile-option">
+              <input type="radio" name="package_id" value="{{ p.id }}" id="pkg-{{ p.id }}" {% if forloop.first %}checked{% endif %}>
+              <div>
+                <div style="font-weight:700">{{ p.title }} - {{ p.price }} {{ p.currency }}</div>
+                <div class="muted" style="max-width:360px">{{ p.description }}</div>
+              </div>
+            </div>
+          {% endfor %}
+
+          <div class="input-group">
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="0777xxxxxx" required pattern="[0-9+]{7,15}">
+            <div class="note">Choose Ecocash or OneMoney below and enter the phone to receive the prompt.</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>Payment Method</label>
+            <div style="display:flex;gap:8px">
+              <label style="flex:1"><input type="radio" name="provider" value="ecocash" checked> Ecocash</label>
+              <label style="flex:1"><input type="radio" name="provider" value="onemoney"> OneMoney</label>
+            </div>
+          </div>
+
+          <div class="summary">
+            <div>Amount: <strong id="amountText">{{ amount }} {{ currency }}</strong></div>
+          </div>
+
+          <div style="margin-top:12px;text-align:right">
+            <button class="btn" type="submit" id="payBtn">Pay</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<script>
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+  var phone = document.getElementById('phone').value || '';
+  var pat = /^[0-9+]{7,15}$/;
+  if(!pat.test(phone)){
+    e.preventDefault();
+    alert('Enter a valid phone number');
+    return false;
+  }
+  var btn = document.getElementById('payBtn');
+  btn.disabled = true; btn.innerText = 'Processing...';
+});
+</script>
+</body>
+</html>

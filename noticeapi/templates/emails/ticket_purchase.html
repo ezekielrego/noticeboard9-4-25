@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Purchase - Noticeboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #00c6a7, #008b74);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .content {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        .ticket-details {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #00c6a7;
+        }
+        .button {
+            display: inline-block;
+            background: #00c6a7;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎫 Thank You for Your Ticket Purchase!</h1>
+        <p>We're excited to have you join us!</p>
+    </div>
+    
+    <div class="content">
+        <p>Dear {{ user.first_name|default:user.username }},</p>
+        
+        <p>Thank you for purchasing a ticket for <strong>{{ product.name }}</strong>!</p>
+        
+        <div class="ticket-details">
+            <h3>Ticket Details:</h3>
+            <ul>
+                <li><strong>Product:</strong> {{ product.name }}</li>
+                <li><strong>Quantity:</strong> {{ quantity }} ticket(s)</li>
+                <li><strong>Base Amount:</strong> ${{ base_amount|floatformat:2 }}</li>
+                <li><strong>Commission:</strong> ${{ commission.fixed_amount|floatformat:2 }} + {{ commission.rate }}%</li>
+                <li><strong>Total Amount:</strong> ${{ total_amount|floatformat:2 }}</li>
+                <li><strong>Reference:</strong> {{ reference }}</li>
+            </ul>
+        </div>
+        
+        <p><strong>Next Steps:</strong></p>
+        <ol>
+            <li>Complete your payment on the redirected payment page</li>
+            <li>You'll receive a confirmation email with your ticket details</li>
+            <li>Your ticket will include a unique QR code for verification</li>
+            <li>Present your ticket QR code when attending the event</li>
+        </ol>
+        
+        <p><strong>Need Help?</strong></p>
+        <p>If you have any questions or need assistance, please contact our help desk:</p>
+        <p>📧 <a href="mailto:help@noticeboard.co.zw">help@noticeboard.co.zw</a></p>
+        
+        <p>We look forward to seeing you!</p>
+        
+        <p>Best regards,<br>
+        The Noticeboard Team</p>
+    </div>
+    
+    <div class="footer">
+        <p>This email was sent to {{ user.email }}</p>
+        <p>&copy; 2025 Noticeboard Zimbabwe. All rights reserved.</p>
+    </div>
+</body>
+</html> 

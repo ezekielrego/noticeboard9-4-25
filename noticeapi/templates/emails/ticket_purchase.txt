@@ -1,0 +1,33 @@
+Thank You for Your Ticket Purchase - Noticeboard
+================================================
+
+Dear {{ user.first_name|default:user.username }},
+
+Thank you for purchasing a ticket for {{ product.name }}!
+
+Ticket Details:
+- Product: {{ product.name }}
+- Quantity: {{ quantity }} ticket(s)
+- Base Amount: ${{ base_amount|floatformat:2 }}
+- Commission: ${{ commission.fixed_amount|floatformat:2 }} + {{ commission.rate }}%
+- Total Amount: ${{ total_amount|floatformat:2 }}
+- Reference: {{ reference }}
+
+Next Steps:
+1. Complete your payment on the redirected payment page
+2. You'll receive a confirmation email with your ticket details
+3. Your ticket will include a unique QR code for verification
+4. Present your ticket QR code when attending the event
+
+Need Help?
+If you have any questions or need assistance, please contact our help desk:
+help@noticeboard.co.zw
+
+We look forward to seeing you!
+
+Best regards,
+The Noticeboard Team
+
+---
+This email was sent to {{ user.email }}
+© 2025 Noticeboard Zimbabwe. All rights reserved. 

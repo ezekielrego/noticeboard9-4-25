@@ -1,0 +1,49 @@
+New Ticket Sold - Noticeboard
+=============================
+
+Dear {{ business_owner.first_name|default:business_owner.username }},
+
+Great news! A new ticket has been sold for your product {{ product.name }}.
+
+📊 Sale Details:
+- Product: {{ product.name }}
+- Ticket ID: {{ ticket.ticket_id }}
+- Quantity Sold: {{ ticket.quantity }} ticket(s)
+- Total Amount: ${{ ticket.amount_paid|floatformat:2 }}
+- Sale Date: {{ ticket.purchase_date|date:"M d, Y H:i" }}
+- Payment Status: Paid
+
+👤 Customer Information:
+- Name: {{ user.first_name|default:user.username }} {{ user.last_name|default:"" }}
+- Email: {{ user.email }}
+- Phone: {{ user.phone_number|default:"Not provided" }}
+- Region: {{ user.region|default:"Not specified" }}
+
+📈 What This Means:
+- Your product is gaining traction and interest
+- Revenue is being generated through the platform
+- Customer engagement is increasing
+- Your business visibility is improving
+
+🎯 Next Steps:
+1. Prepare for the event - Ensure everything is ready
+2. Verify the ticket - Use the QR code for entry
+3. Provide excellent service - Exceed customer expectations
+4. Encourage reviews - Ask for feedback after the event
+
+📱 Ticket Verification:
+You can verify this ticket anytime by visiting:
+https://noticeboard.co.zw/verify-ticket/{{ ticket.ticket_id }}/
+
+❓ Need Support?
+If you need assistance with ticket management or have questions, contact our business support team:
+help@noticeboard.co.zw
+
+Keep up the great work!
+
+Best regards,
+The Noticeboard Business Team
+
+---
+This email was sent to {{ business_owner.email }}
+© 2025 Noticeboard Zimbabwe. All rights reserved. 
